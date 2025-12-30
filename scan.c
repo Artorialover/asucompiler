@@ -41,6 +41,7 @@ static int scanint(int c){
     while ((k=chrpos("0123456789",c))>=0) {
         val=val* 10+k;
         c=next();
+        // printf("k is %d, c is %d\n",k,c);
     }
     putback(c);
     return val;;
