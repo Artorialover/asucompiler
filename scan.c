@@ -52,7 +52,8 @@ int scan(struct token *t) {
   c = skip();
   switch (c) {
   case EOF:
-    return 0;
+    t->token = T_EOF;
+    return (0);
   case '+':
     t->token = T_PLUS;
     break;

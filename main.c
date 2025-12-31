@@ -32,6 +32,7 @@ static void scanfile(){
 }
 
 void main(int argc, char *argv[]){
+    struct ASTnode *n;
     if(argc!=2){
 
     }
@@ -40,6 +41,9 @@ void main(int argc, char *argv[]){
         fprintf(stderr,"Unalbe to open  %s: %s\n",argv[1],strerror(errno));
         exit(1);
     }
-    scanfile();
+    // scanfile();
+    scan(&Token);			// Get the first token from the input
+    n = binexpr();		// Parse the expression in the file
+    printf("%d\n", interpretAST(n));	// Calculate the final result
     exit(0);
 }
